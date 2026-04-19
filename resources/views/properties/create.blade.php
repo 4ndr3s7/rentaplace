@@ -4,7 +4,7 @@
 <div class="bg-white shadow overflow-hidden sm:rounded-lg p-6 max-w-2xl mx-auto">
     <h2 class="text-2xl font-bold mb-4">Registrar Nuevo Inmueble</h2>
 
-    <form action="{{ route('properties.store') }}" method="POST">
+    <form action="{{ route('properties.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
         <div class="mb-4">
             <label class="block text-sm font-medium text-gray-700">Dirección</label>
@@ -25,6 +25,12 @@
         <div class="mb-4">
             <label class="block text-sm font-medium text-gray-700">Precio (Alquiler Mensual)</label>
             <input type="number" step="0.01" name="price" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" required>
+        </div>
+
+        <div class="mb-4">
+            <label class="block text-sm font-medium text-gray-700">Imágenes del Inmueble</label>
+            <input type="file" name="images[]" multiple accept="image/*" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">
+            <p class="text-sm text-gray-500 mt-1">Puedes seleccionar múltiples imágenes (JPG, PNG, etc.)</p>
         </div>
 
         <div class="mb-4 flex items-center">

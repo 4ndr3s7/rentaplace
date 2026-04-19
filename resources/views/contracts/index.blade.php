@@ -36,12 +36,20 @@
                             <a href="{{ route('contracts.show', $contract) }}" class="text-indigo-600 hover:text-indigo-900 mr-2">Ver Digital</a>
 
                             @if($contract->status == 'active' && (Auth::user()->role === 'owner' || Auth::user()->role === 'admin'))
-                                <!-- Formulario de finalización -->
-                                <form action="{{ route('contracts.finalize', $contract) }}" method="POST" class="inline">
+                                <form action="{{ route('contracts.finalize', $contract) }}" method="POST" class="space-y-2">
                                     @csrf
                                     @method('PUT')
-                                    <!-- Si es temprano, se forzará mediante error JS o backend -->
-                                    <button type="submit" class="text-red-600 hover:text-red-900" onclick="return confirm('¿Seguro que deseas finalizar este contrato?')">Finalizar</button>
+                                    <div>
+                                        <label for="penalty_notes_{{ $contract->id }}" class="text-sm font-medium text-gray-700">Observaciones</label>
+                                        <textarea id="penalty_notes_{{ $contract->id }}" name="penalty_notes" rows="2" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" placeholder="Describe el motivo de la finalización"></textarea>
+                                    </div>
+                                    <div>
+                                        <label for="penalty_amount_{{ $contract->id }}" class="text-sm font-medium text-gray-700">Multa</label>
+                                        <input id="penalty_amount_{{ $contract->id }}" type="number" name="penalty_amount" step="0.01" min="0" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" placeholder="0.00">
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <button type="submit" class="text-red-600 hover:text-red-900" onclick="return confirm('¿Seguro que deseas finalizar este contrato?')">Finalizar</button>
+                                    </div>
                                 </form>
                             @endif
                         </td>
