@@ -1,15 +1,17 @@
-@extends('layouts.app')
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Dashboard') }}
+        </h2>
+    </x-slot>
 
-@section('content')
-<div class="bg-white shadow overflow-hidden sm:rounded-lg p-6 max-w-2xl mx-auto mt-10">
-    <div class="text-center">
-        <h2 class="text-3xl font-bold text-gray-800">Bienvenido al Dashboard</h2>
-        <p class="mt-4 text-gray-600">Has iniciado sesión correctamente como {{ Auth::user()->name }} (Rol: {{ Auth::user()->role }})</p>
-        
-        <div class="mt-8 flex justify-center space-x-4">
-            <a href="{{ route('properties.index') }}" class="bg-indigo-600 text-white px-6 py-3 rounded-lg shadow hover:bg-indigo-700">Ver Mis Inmuebles</a>
-            <a href="{{ route('contracts.index') }}" class="bg-green-600 text-white px-6 py-3 rounded-lg shadow hover:bg-green-700">Ver Mis Contratos</a>
+    <div class="py-12">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+                <div class="p-6 text-gray-900">
+                    {{ __("You're logged in!") }}
+                </div>
+            </div>
         </div>
     </div>
-</div>
-@endsection
+</x-app-layout>

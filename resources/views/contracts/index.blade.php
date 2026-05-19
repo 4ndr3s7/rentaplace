@@ -38,7 +38,7 @@
                             @if($contract->status == 'active' && (Auth::user()->role === 'owner' || Auth::user()->role === 'admin'))
                                 <form action="{{ route('contracts.finalize', $contract) }}" method="POST" class="space-y-2">
                                     @csrf
-                                    @method('PUT')
+                                    @method('PATCH')
                                     <div>
                                         <label for="penalty_notes_{{ $contract->id }}" class="text-sm font-medium text-gray-700">Observaciones</label>
                                         <textarea id="penalty_notes_{{ $contract->id }}" name="penalty_notes" rows="2" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" placeholder="Describe el motivo de la finalización"></textarea>

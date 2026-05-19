@@ -4,6 +4,16 @@
 <div class="bg-white shadow overflow-hidden sm:rounded-lg p-6 max-w-2xl mx-auto">
     <h2 class="text-2xl font-bold mb-4">Firmar Nuevo Contrato</h2>
 
+    @if ($errors->any())
+        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+            <ul class="list-disc pl-5">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <form action="{{ route('contracts.store') }}" method="POST">
         @csrf
         <div class="mb-4">
@@ -11,11 +21,12 @@
             <select name="property_id" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" required>
                 <option value="">Seleccione un inmueble...</option>
                 @foreach($properties as $property)
-                    <option value="{{ $property->id }}" {{ old('property_id') == $property->id ? 'selected' : '' }}>
-                        {{ $property->address }} (${{ number_format($property->price, 2) }}/mes)
+                    <option value="{{ $property->id }}" {{ (old('property_id') ?? request('property_id')) == $property->id ? 'selected' : '' }}>
+                        {{ $property->address }} (${{ number_format($property->price, 0, ',', '.') }}/mes)
                     </option>
                 @endforeach
             </select>
+
         </div>
         
         <div class="mb-4 grid grid-cols-2 gap-4">

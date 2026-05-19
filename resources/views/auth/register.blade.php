@@ -1,82 +1,63 @@
-<!DOCTYPE html>
-<html lang='es'>
-<head>
-<meta charset='UTF-8'>
-<title>Registro - RentAPlace</title>
-<style>
-body{
-font-family: Arial, sans-serif;
-background:#f4f4f4;
-display:flex;
-justify-content:center;
-align-items:center;
-height:100vh;
-}
-.card{
-background:white;
-padding:30px;
-border-radius:10px;
-width:400px;
-box-shadow:0 0 10px rgba(0,0,0,0.1);
-}
-input, select {
-width:100%;
-padding:10px;
-margin-top:8px;
-margin-bottom:15px;
-box-sizing:border-box;
-border: 1px solid #ccc;
-border-radius: 4px;
-}
-button{
-width:100%;
-padding:10px;
-background:#111827;
-color:white;
-border:none;
-cursor:pointer;
-border-radius:5px;
-margin-top: 10px;
-}
-.error{
-color:red;
-font-size:14px;
-margin-top: -10px;
-margin-bottom: 10px;
-display: block;
-}
-</style>
-</head>
-<body>
-<div class='card'>
-<h2>Crear nueva cuenta</h2>
-<form action='{{ route('register.post') }}' method='POST'>
-@csrf
-<label>Nombre Completo</label>
-<input type='text' name='name' value='{{ old('name') }}' required>
-@error('name')<span class='error'>{{ $message }}</span>@enderror
+<x-guest-layout>
+    <form method="POST" action="{{ route('register') }}">
+        @csrf
 
-<label>Correo electrónico</label>
-<input type='email' name='email' value='{{ old('email') }}' required>
-@error('email')<span class='error'>{{ $message }}</span>@enderror
+        <!-- Name -->
+        <div>
+            <x-input-label for="name" :value="__('Name')" />
+            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
+            <x-input-error :messages="$errors->get('name')" class="mt-2" />
+        </div>
 
-<label>Contraseña</label>
-<input type='password' name='password' required minlength="8">
-@error('password')<span class='error'>{{ $message }}</span>@enderror
+        <!-- Email Address -->
+        <div class="mt-4">
+            <x-input-label for="email" :value="__('Email')" />
+            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
+            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        </div>
 
-<label>Selecciona tu Rol</label>
-<select name="role" required>
-    <option value="tenant">Quiero alquilar (Arrendatario)</option>
-    <option value="owner">Quiero publicar inmuebles (Propietario)</option>
-</select>
-@error('role')<span class='error'>{{ $message }}</span>@enderror
+        <!-- Password -->
+        <div class="mt-4">
+            <x-input-label for="password" :value="__('Password')" />
 
-<button type='submit'>Registrarme</button>
+            <x-text-input id="password" class="block mt-1 w-full"
+                            type="password"
+                            name="password"
+                            required autocomplete="new-password" />
 
-<div style="text-align: center; margin-top: 15px; font-size: 14px;">
-    <a href="{{ route('login') }}" style="color: #111827;">¿Ya tienes cuenta? Inicia sesión aquí</a>
-</div>
-</form>
-</div>
-</body>
-</html>
+            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="mt-4">
+            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
+
+            <x-text-input id="password_confirmation" class="block mt-1 w-full"
+                            type="password"
+                            name="password_confirmation" required autocomplete="new-password" />
+
+            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
+        </div>
+
+        <!-- Rol -->
+        <div class="mt-4">
+            <x-input-label for="role" value="Tipo de cuenta" />
+            <select id="role" name="role" class="block mt-1 w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                <option value="" disabled {{ old('role') ? '' : 'selected' }}>Selecciona tu rol...</option>
+                <option value="tenant" {{ old('role') == 'tenant' ? 'selected' : '' }}>🏠 Arrendatario (busco inmueble)</option>
+                <option value="owner" {{ old('role') == 'owner' ? 'selected' : '' }}>🔑 Propietario (publico inmuebles)</option>
+            </select>
+            <x-input-error :messages="$errors->get('role')" class="mt-2" />
+        </div>
+
+        <div class="flex items-center justify-end mt-4">
+            <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('login') }}">
+                {{ __('Already registered?') }}
+            </a>
+
+            <x-primary-button class="ms-4">
+                {{ __('Register') }}
+            </x-primary-button>
+        </div>
+    </form>
+</x-guest-layout>

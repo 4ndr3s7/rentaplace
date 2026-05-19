@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 /**
- * ContractController maneja la lógica de alquileres y firmas.
+ * Lógica de contratos y firmas.
  */
 class ContractController extends Controller
 {
@@ -19,8 +19,7 @@ class ContractController extends Controller
             return redirect()->route('login');
         }
         
-        // Limitar la visibilidad: inquilinos solo ven los suyos, 
-        // dueños ven los asociados a sus propiedades.
+        // Filtro: inquilinos ven los suyos, dueños los de sus inmuebles.
         if ($user->role === 'tenant') {
             $contracts = Contract::with('property')->where('tenant_id', $user->id)->get();
         } elseif ($user->role === 'owner') {
@@ -48,8 +47,7 @@ class ContractController extends Controller
             'end_date' => 'required|date|after:start_date',
         ]);
 
-        // REGLA DE NEGOCIO: Validación estricta de solapamiento para evitar que 
-        // un inmueble se subalquile en las mismas fechas.
+        // Validar cruce de fechas para evitar subalquileres al mismo tiempo.
         $overlap = Contract::where('property_id', $request->property_id)
             ->whereIn('status', ['pending', 'active'])
             ->where(function ($query) use ($request) {

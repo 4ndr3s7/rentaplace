@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
 /**
- * PropertyController se encarga del CRUD de los inmuebles (Properties).
+ * CRUD de inmuebles.
  */
 class PropertyController extends Controller
 {
@@ -21,8 +21,7 @@ class PropertyController extends Controller
         }
         $query = Property::query();
 
-        // Filtro condicional: Los propietarios solo ven sus inmuebles.
-        // Los arrendatarios pueden ver todos los inmuebles disponibles.
+        // Filtro: dueños ven los suyos, arrendatarios ven todos.
         if ($user->role === 'owner') {
             $query->where('user_id', $user->id);
         }
@@ -65,7 +64,7 @@ class PropertyController extends Controller
             'price' => $request->price,
         ]);
 
-        // Procesar imágenes si se subieron
+        // Guardar imágenes
         if ($request->hasFile('images')) {
             foreach ($request->file('images') as $image) {
                 $path = $image->store('properties', 'public');
@@ -86,21 +85,21 @@ class PropertyController extends Controller
 
     public function destroy(Property $property)
     {
-        // Cargar imágenes relacionadas
+        // Cargar imágenes
         $property->load('images');
 
-        // Verificar que el usuario sea el propietario o admin
+        // Validar permisos
         if (Auth::id() !== $property->user_id && Auth::user()->role !== 'admin') {
             return redirect()->route('properties.index')->with('error', 'No tienes permiso para eliminar este inmueble.');
         }
 
-        // Eliminar imágenes físicas y registros
+        // Eliminar archivos físicos e imágenes
         foreach ($property->images as $image) {
             Storage::disk('public')->delete($image->image_path);
             $image->delete();
         }
 
-        // Eliminar el inmueble
+        // Eliminar inmueble
         $property->delete();
 
         return redirect()->route('properties.index')->with('success', 'Inmueble eliminado con éxito.');

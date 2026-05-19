@@ -53,6 +53,38 @@ class User extends Authenticatable
         return $this->hasMany(Property::class);
     }
 
+    /**
+     * Verificar si el usuario tiene un rol específico.
+     */
+    public function hasRole(string $role): bool
+    {
+        return $this->role === $role;
+    }
+
+    /**
+     * Verificar si el usuario es administrador.
+     */
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
+    /**
+     * Verificar si el usuario es propietario.
+     */
+    public function isOwner(): bool
+    {
+        return $this->role === 'owner';
+    }
+
+    /**
+     * Verificar si el usuario es arrendatario.
+     */
+    public function isTenant(): bool
+    {
+        return $this->role === 'tenant';
+    }
+
     public function contracts()
     {
         return $this->hasMany(Contract::class, 'tenant_id');
