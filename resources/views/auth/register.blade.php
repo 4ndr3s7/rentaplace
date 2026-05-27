@@ -1,5 +1,5 @@
 <x-guest-layout>
-    <form method="POST" action="{{ route('register') }}">
+    <form method="POST" action="{{ route('register') }}" enctype="multipart/form-data" >
         @csrf
 
         <!-- Name -->
@@ -48,6 +48,21 @@
                 <option value="owner" {{ old('role') == 'owner' ? 'selected' : '' }}>🔑 Propietario (publico inmuebles)</option>
             </select>
             <x-input-error :messages="$errors->get('role')" class="mt-2" />
+        </div>
+
+        <!-- Foto -->
+        <div class="mt-4">
+            <x-input-label for="photo" value="Foto de perfil" />
+
+            <input
+                id="photo"
+                type="file"
+                name="photo"
+                accept="image/*"
+                class="block mt-1 w-full border-gray-300 rounded-md shadow-sm"
+            >
+
+            <x-input-error :messages="$errors->get('photo')" class="mt-2" />
         </div>
 
         <div class="flex items-center justify-end mt-4">

@@ -50,11 +50,14 @@
                 <p><strong>Mascotas:</strong> {{ $property->pets_allowed ? 'Sí' : 'No' }}</p>
                 @if((Auth::user()->role === 'owner' && $property->user_id === Auth::id()) || Auth::user()->role === 'admin')
                     <p class="text-sm text-gray-500 mt-2">ID Propietario: {{ $property->user_id }}</p>
-                    <form action="{{ route('properties.destroy', $property) }}" method="POST" class="mt-2 inline" onsubmit="return confirm('¿Seguro que deseas eliminar este inmueble?')">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="text-red-600 hover:text-red-900 text-sm">Eliminar</button>
-                    </form>
+                    <div class="mt-2 flex items-center gap-3">
+                        <a href="{{ route('properties.edit', $property) }}" class="text-indigo-600 hover:text-indigo-800 text-sm font-semibold">Editar</a>
+                        <form action="{{ route('properties.destroy', $property) }}" method="POST" class="inline" onsubmit="return confirm('¿Seguro que deseas eliminar este inmueble?')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="text-red-600 hover:text-red-900 text-sm">Eliminar</button>
+                        </form>
+                    </div>
                 @endif
             </div>
         @empty

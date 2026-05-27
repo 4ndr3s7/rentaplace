@@ -25,7 +25,8 @@ class AuthController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:8'],
-            'role' => ['required', 'in:tenant,owner']
+            'role' => ['required', 'in:tenant,owner'],
+            'photo' => ['nullable', 'image', 'max:2048'], // Validación para la foto de perfil
         ]);
 
         $user = \App\Models\User::create([
@@ -33,6 +34,7 @@ class AuthController extends Controller
             'email' => $validated['email'],
             'password' => \Illuminate\Support\Facades\Hash::make($validated['password']),
             'role' => $validated['role'],
+            'photo' => $validated['photo'] ? $validated['photo']->store('photos', 'public') : null, // Guardar la foto si se subió, o null si no
         ]);
 
         Auth::login($user);

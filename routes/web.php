@@ -47,6 +47,14 @@ Route::middleware('auth')->group(function () {
         ->middleware('role:admin,owner')
         ->name('properties.store');
 
+    Route::get('/properties/{property}/edit', [PropertyController::class, 'edit'])
+        ->middleware('role:admin,owner')
+        ->name('properties.edit');
+
+    Route::patch('/properties/{property}', [PropertyController::class, 'update'])
+        ->middleware('role:admin,owner')
+        ->name('properties.update');
+
     Route::get('/properties/{property}', [PropertyController::class, 'show'])
         ->middleware('role:admin,owner,tenant')
         ->name('properties.show');

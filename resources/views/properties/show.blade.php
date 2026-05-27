@@ -11,17 +11,92 @@
         </nav>
 
         <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
-            <!-- Galería de imágenes -->
+            <!-- Galería / Carrusel de imágenes -->
             @if($property->images->count())
-                <div class="grid grid-cols-1 {{ $property->images->count() > 1 ? 'md:grid-cols-2' : '' }} gap-1">
-                    @foreach($property->images as $index => $image)
-                        <div class="{{ $index === 0 && $property->images->count() > 1 ? 'md:row-span-2' : '' }}">
-                            <img src="{{ asset('storage/' . $image->image_path) }}"
-                                 alt="Imagen {{ $index + 1 }} de {{ $property->address }}"
-                                 class="w-full h-64 {{ $index === 0 && $property->images->count() > 1 ? 'md:h-full' : '' }} object-cover">
-                        </div>
-                    @endforeach
+                <div id="property-carousel" class="relative" data-images='@json($property->images->map(fn($i) => asset('storage/' . $i->image_path))->values())'>
+                    <div class="relative w-full bg-gray-100 min-h-[24rem]">
+                        <img id="property-carousel-main"
+                             src="{{ asset('storage/' . $property->images->first()->image_path) }}"
+                             alt="Imagen 1 de {{ $property->address }}"
+                             class="w-full h-96 md:h-[32rem] object-cover"
+                        >
+
+                        <button id="carousel-prev" type="button" class="absolute left-3 top-1/2 -translate-y-1/2 bg-white border border-gray-200 p-3 rounded-full shadow-lg">
+                            <svg class="w-5 h-5 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                        </button>
+                        <button id="carousel-next" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 bg-white border border-gray-200 p-3 rounded-full shadow-lg">
+                            <svg class="w-5 h-5 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+
+                    <div class="mt-3 flex items-center gap-3 overflow-x-auto">
+                        @foreach($property->images as $index => $image)
+                            <button type="button" data-index="{{ $index }}" class="rounded-md overflow-hidden border{{ $index === 0 ? ' ring-2 ring-indigo-500' : '' }}">
+                                <img src="{{ asset('storage/' . $image->image_path) }}" class="h-20 w-28 object-cover" alt="Miniatura {{ $index + 1 }}">
+                            </button>
+                        @endforeach
+                    </div>
                 </div>
+                <script>
+                    document.addEventListener('DOMContentLoaded', function () {
+                        const carousel = document.getElementById('property-carousel');
+                        if (!carousel) return;
+
+                        const images = JSON.parse(carousel.dataset.images || '[]');
+                        if (!images.length) return;
+
+                        const main = document.getElementById('property-carousel-main');
+                        const prev = document.getElementById('carousel-prev');
+                        const next = document.getElementById('carousel-next');
+                        const thumbs = carousel.querySelectorAll('[data-index]');
+                        let current = 0;
+
+                        function update() {
+                            main.src = images[current];
+                            main.alt = `Imagen ${current + 1} de ${@json($property->address)}`;
+                            thumbs.forEach(button => {
+                                const index = Number(button.dataset.index);
+                                if (index === current) {
+                                    button.classList.add('ring-2', 'ring-indigo-500');
+                                } else {
+                                    button.classList.remove('ring-2', 'ring-indigo-500');
+                                }
+                            });
+                        }
+
+                        prev.addEventListener('click', function () {
+                            current = (current - 1 + images.length) % images.length;
+                            update();
+                        });
+
+                        next.addEventListener('click', function () {
+                            current = (current + 1) % images.length;
+                            update();
+                        });
+
+                        thumbs.forEach(button => {
+                            button.addEventListener('click', function () {
+                                current = Number(this.dataset.index);
+                                update();
+                            });
+                        });
+
+                        // Autoplay cada 2 segundos
+                        let autoplay = setInterval(() => {
+                            current = (current + 1) % images.length;
+                            update();
+                        }, 2000);
+
+                        // pausar autoplay al interactuar con el carrusel
+                        carousel.addEventListener('mouseenter', () => clearInterval(autoplay));
+                        carousel.addEventListener('mouseleave', () => {
+                            autoplay = setInterval(() => {
+                                current = (current + 1) % images.length;
+                                update();
+                            }, 2000);
+                        });
+                    });
+                </script>
             @else
                 <div class="w-full h-72 bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
                     <div class="text-center">
@@ -41,9 +116,14 @@
                         <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900">{{ $property->address }}</h1>
                         <p class="text-gray-500 mt-1">Inmueble publicado</p>
                     </div>
-                    <div class="text-right">
-                        <p class="text-3xl font-extrabold text-indigo-600">${{ number_format($property->price, 0, ',', '.') }}</p>
-                        <p class="text-sm text-gray-400">por mes</p>
+                    <div class="flex flex-col sm:items-end gap-3 text-right">
+                        @if((Auth::user()->role === 'owner' && $property->user_id === Auth::id()) || Auth::user()->role === 'admin')
+                            <a href="{{ route('properties.edit', $property) }}" class="inline-flex items-center justify-center px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-semibold">Editar propiedad</a>
+                        @endif
+                        <div>
+                            <p class="text-3xl font-extrabold text-indigo-600">${{ number_format($property->price, 0, ',', '.') }}</p>
+                            <p class="text-sm text-gray-400">por mes</p>
+                        </div>
                     </div>
                 </div>
 

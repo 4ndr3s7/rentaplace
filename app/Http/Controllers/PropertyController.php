@@ -83,6 +83,52 @@ class PropertyController extends Controller
         return view('properties.show', compact('property'));
     }
 
+    public function edit(Property $property)
+    {
+        if (Auth::id() !== $property->user_id && Auth::user()->role !== 'admin') {
+            return redirect()->route('properties.index')->with('error', 'No tienes permiso para editar este inmueble.');
+        }
+
+        $property->load('images');
+        return view('properties.edit', compact('property'));
+    }
+
+    public function update(Request $request, Property $property)
+    {
+        if (Auth::id() !== $property->user_id && Auth::user()->role !== 'admin') {
+            return redirect()->route('properties.index')->with('error', 'No tienes permiso para actualizar este inmueble.');
+        }
+
+        $request->validate([
+            'address' => 'required|string|max:255',
+            'rooms' => 'required|integer|min:1',
+            'stratum' => 'required|integer|min:1',
+            'price' => 'required|numeric|min:0',
+            'images' => 'nullable|array',
+            'images.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
+        ]);
+
+        $property->update([
+            'address' => $request->address,
+            'rooms' => $request->rooms,
+            'stratum' => $request->stratum,
+            'pets_allowed' => $request->has('pets_allowed'),
+            'price' => $request->price,
+        ]);
+
+        if ($request->hasFile('images')) {
+            foreach ($request->file('images') as $image) {
+                $path = $image->store('properties', 'public');
+                PropertyImage::create([
+                    'property_id' => $property->id,
+                    'image_path' => $path,
+                ]);
+            }
+        }
+
+        return redirect()->route('properties.index')->with('success', 'Inmueble actualizado con éxito.');
+    }
+
     public function destroy(Property $property)
     {
         // Cargar imágenes
