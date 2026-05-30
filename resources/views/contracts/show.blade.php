@@ -6,7 +6,7 @@
         <h1 class="text-3xl font-bold text-gray-900 uppercase">Contrato de Arrendamiento Digital</h1>
         <p class="text-gray-500 mt-2">Documento Generado Referencia: #{{ str_pad($contract->id, 5, '0', STR_PAD_LEFT) }}</p>
         <span class="inline-block mt-2 px-3 py-1 text-sm font-semibold rounded-full 
-            {{ $contract->status == 'active' ? 'bg-green-100 text-green-800' : ($contract->status == 'pending' ? 'bg-yellow-100 text-yellow-800' : 'bg-gray-100 text-gray-800') }}">
+            {{ $contract->status == 'activo' ? 'bg-green-100 text-green-800' : ($contract->status == 'pendiente' ? 'bg-yellow-100 text-yellow-800' : 'bg-gray-100 text-gray-800') }}">
             Estado: {{ ucfirst($contract->status) }}
         </span>
     </div>

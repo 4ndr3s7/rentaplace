@@ -39,7 +39,7 @@ class AuthController extends Controller
 
         Auth::login($user);
 
-        return redirect()->route('dashboard')->with('success', 'Cuenta creada exitosamente.');
+        return redirect()->route('panel')->with('success', 'Cuenta creada exitosamente.');
     }
 
     public function login(Request $request)
@@ -52,7 +52,7 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
             // Redirect to dashboard or properties
-            return redirect()->route('dashboard')->with('success', 'Bienvenido al sistema');
+            return redirect()->route('panel')->with('success', 'Bienvenido al sistema');
         }
         
         return back()->withErrors([

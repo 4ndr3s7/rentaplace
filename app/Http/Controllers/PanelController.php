@@ -22,8 +22,8 @@ class PanelController extends Controller
             return view('panel.owner', compact('properties'));
         }
 
-        if ($user->role === 'tenant' || $user->role === 'admin') {
-            // Arrendador/Admin: ver todos los inmuebles
+        if (in_array($user->role, ['tenant', 'admin', 'guest'])) {
+            // Arrendador/Admin/Invitado: ver todos los inmuebles
             $properties = Property::with('images')
                 ->latest()
                 ->get();
@@ -31,6 +31,6 @@ class PanelController extends Controller
             return view('panel.tenant', compact('properties'));
         }
 
-        return redirect()->route('dashboard');
+        return redirect()->route('properties.index');
     }
 }

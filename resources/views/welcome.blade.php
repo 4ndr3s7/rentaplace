@@ -92,7 +92,7 @@
                 <h2 class="text-3xl font-extrabold text-gray-900">Roles del sistema</h2>
                 <p class="mt-2 text-gray-500">Cada usuario tiene permisos específicos según su rol</p>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- Invitado -->
                 <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200 hover:shadow-md transition">
                     <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center mb-4">
@@ -120,15 +120,7 @@
                     <p class="text-gray-500 text-sm">Publica y administra inmuebles, gestiona contratos con arrendatarios.</p>
                     <span class="inline-block mt-3 bg-blue-50 text-blue-700 text-xs font-semibold px-2 py-1 rounded-full">owner</span>
                 </div>
-                <!-- Admin -->
-                <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200 hover:shadow-md transition">
-                    <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mb-4">
-                        <svg class="w-6 h-6 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                    </div>
-                    <h3 class="font-bold text-lg text-gray-900 mb-2">Administrador</h3>
-                    <p class="text-gray-500 text-sm">Control total del sistema. Gestiona usuarios, inmuebles y contratos.</p>
-                    <span class="inline-block mt-3 bg-purple-50 text-purple-700 text-xs font-semibold px-2 py-1 rounded-full">admin</span>
-                </div>
+
             </div>
         </div>
     </div>
